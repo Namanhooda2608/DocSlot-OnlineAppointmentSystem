@@ -13,6 +13,12 @@
 
 ---
 
+## 🔗 Live Demo
+
+Check out the live application here: [DocSlot - Online Appointment System](https://doc-slot-frontend.vercel.app/)
+
+---
+
 ## 🌐 Project Overview
 
 **DocSlot** is a comprehensive web-based platform designed to simplify the healthcare appointment process for all parties involved. The system supports **four user roles**—**Admin**, **Doctor**, **Patient**, and **Receptionist**—and provides a seamless interface for scheduling, managing, and tracking appointments in real time.
