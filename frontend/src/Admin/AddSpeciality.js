@@ -1,33 +1,23 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../config/api";
 import "./AddSpeciality.css";
 import { useNavigate } from "react-router-dom";
-import Admin from "./Admin";
 
 function AddSpeciality() {
   const [specialityName, setSpecialityName] = useState("");
-  const [specialityImage, setSpecialityImage] = useState(null);
   const [error, setError] = useState("");
 
   const navigate = useNavigate();
     useEffect(() => {
-      if (!sessionStorage.getItem("userName")) {
+      const userName = sessionStorage.getItem("userName");
+      const userRole = sessionStorage.getItem("userRole");
+      
+      if (!userName) {
         navigate("/");
-      } else if (sessionStorage.getItem("userRole") === "DOCTOR") {
-        navigate("/doctor");
-      } else if (sessionStorage.getItem("userRole") === "PATIENT") {
+      } else if (userRole && userRole.includes("ROLE_PATIENT")) {
         navigate("/");
-      } else if (sessionStorage.getItem("userRole") === "ADMIN") {
-        navigate("/admin");
-      }
-      else if (sessionStorage.getItem("userRole") === "RECEPTIONIST") {
-        navigate("/receiptionist");
       }
     }, [navigate]);
-
-  const handleImageChange = (e) => {
-    setSpecialityImage(e.target.files[0]);
-  };
 
   const handleNameChange = (e) => {
     setSpecialityName(e.target.value);
@@ -36,29 +26,19 @@ function AddSpeciality() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!specialityName || !specialityImage) {
-      setError("Both fields are required.");
+    if (!specialityName.trim()) {
+      setError("Speciality name is required.");
       return;
     }
 
-    const formData = new FormData();
-    formData.append("name", specialityName);
-    formData.append("specializationImage", specialityImage);
-
     try {
-      const config = {
-        headers: {
-          Authorization: `Bearer ${sessionStorage.getItem("jwtToken")}`,
-          "Content-Type": "multipart/form-data", // Combine headers into one object
-        },
-      };
-    
-      const response = await axios.post("http://localhost:8080/admin/addSpecialization", formData, config);
+      const response = await api.post("/admin/addSpecialization", {
+        name: specialityName.trim(),
+      });
     
       if (response.status === 201) {
         alert("Speciality added successfully!");
         setSpecialityName("");
-        setSpecialityImage(null);
         setError("");
         window.location.reload();
       }
@@ -69,7 +49,7 @@ function AddSpeciality() {
   }
 
   return (
-    <Admin>
+    <>
       <div className="add-category-container">
         <h3>Add New Speciality</h3>
         <form onSubmit={handleSubmit} className="category-form">
@@ -85,25 +65,18 @@ function AddSpeciality() {
             />
           </div>
 
-          <div className="form-group">
-            <label htmlFor="categoryImage">Image</label>
-            <input
-              type="file"
-              id="categoryImage"
-              accept="image/*"
-              onChange={handleImageChange}
-              required
-            />
-          </div>
-
           {error && <p className="error-message">{error}</p>}
 
-          <button type="submit" className="submit-btn">
+          <button 
+            type="submit" 
+            className="submit-btn"
+            disabled={!specialityName.trim()}
+          >
             Submit
           </button>
         </form>
       </div>
-    </Admin>
+    </>
   );
 }
 

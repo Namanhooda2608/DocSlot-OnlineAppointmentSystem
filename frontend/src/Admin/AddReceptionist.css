@@ -2,26 +2,29 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 40px 20px;
-  min-height: 80vh;
-  background-color: #f8f9fa;
+  padding: 30px 20px;
+  min-height: fit-content;
 }
 
 .form-wrapper {
   width: 100%;
   max-width: 500px;
-  background-color: white;
+  background: linear-gradient(135deg, #f7fbff 0%, #e8f5fd 100%);
   padding: 25px;
-  border-radius: 8px;
-  border: 3px solid #076cea;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 18px;
+  border: none;
+  box-shadow: 0 18px 45px rgba(15, 52, 86, 0.08);
 }
 
 .form-title {
   text-align: center;
-  color: #333;
+  background: linear-gradient(135deg, #0a8fdd, #0bb89f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   margin-bottom: 20px;
   font-size: 1.8rem;
+  font-weight: 700;
 }
 
 .receptionist-form {
@@ -42,15 +45,18 @@
 }
 
 .form-group input {
-  padding: 10px;
+  padding: 10px 12px;
   font-size: 1rem;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  border: 2px solid #e0e7ff;
+  border-radius: 10px;
   outline: none;
+  transition: all 0.3s ease;
+  background-color: #ffffff;
 }
 
 .form-group input:focus {
-  border-color: #076cea;
+  border-color: #0a8fdd;
+  box-shadow: 0 0 0 3px rgba(10, 143, 221, 0.1);
 }
 
 .error-message {
@@ -60,19 +66,22 @@
 }
 
 .submit-btn {
-  padding: 12px;
-  background-color: #076cea;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #0a8fdd, #0bb89f);
   color: white;
   font-size: 1rem;
+  font-weight: 600;
   border: none;
-  border-radius: 6px;
+  border-radius: 999px;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition: all 0.3s ease;
   margin-top: 10px;
+  box-shadow: 0 8px 20px rgba(10, 143, 221, 0.3);
 }
 
 .submit-btn:hover {
-  background-color: #054fbb;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(10, 143, 221, 0.4);
 }
 
 /* ✅ Responsive Styling */

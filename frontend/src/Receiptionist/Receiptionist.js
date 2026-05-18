@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
-import { FaUserPlus, FaUsers, FaBars } from "react-icons/fa";
+import { NavLink, useNavigate, useLocation } from "react-router-dom";
+import { FaUserPlus, FaUsers, FaBars, FaTimes } from "react-icons/fa";
 
 import ReceiptionistNavbar from "./ReceiptionistNavbar";
-import "./Styles.css";
+import "./Styles_new.css";
 
 function Receiptionist({ children }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const [showSidebar, setShowSidebar] = useState(false);
 
   useEffect(() => {
@@ -24,44 +25,60 @@ function Receiptionist({ children }) {
     }
   }, [navigate]);
 
+  // Auto close sidebar on route change
+  useEffect(() => {
+    setShowSidebar(false);
+  }, [location.pathname]);
+
   return (
     <>
       <ReceiptionistNavbar />
-      <div className="layout-container">
-        {/* Toggle for mobile */}
+      <div className="layout-container receptionist-layout-container">
+        {/* Mobile Sidebar Toggle - Show Menu or Close Button */}
         <button
-          className="sidebar-toggle"
+          className="btn sidebar-toggle d-md-none"
+          type="button"
+          aria-expanded={showSidebar}
+          aria-controls="receptionist-sidebar"
           onClick={() => setShowSidebar(!showSidebar)}
         >
-          <FaBars /> Menu
+          {showSidebar ? <FaTimes /> : <FaBars />}
+          {showSidebar ? "Close" : "Menu"}
         </button>
 
         {/* Sidebar */}
-        <div
-          className={`sidebar ${showSidebar ? "d-block" : "d-none"} d-md-flex`}
+        <aside
+          id="receptionist-sidebar"
+          className={`sidebar bg-light ${
+            showSidebar ? "open" : ""
+          }`}
         >
-          <div className="sidebar-header">Receptionist</div>
-          <nav className="sidebar-nav">
+          {/* <div className="sidebar-header">
+            Receptionist
+          </div> */}
+          <nav className="sidebar-nav mt-4">
             <NavLink
               to="/receiptionist/addPatient"
               className={({ isActive }) =>
-                isActive ? "sidebar-link active" : "sidebar-link"
+                isActive
+                  ? "sidebar-link active"
+                  : "sidebar-link"
               }
-              onClick={() => setShowSidebar(false)}
             >
               <FaUserPlus className="icon" /> Add Patient
             </NavLink>
             <NavLink
               to="/receiptionist/viewPatients"
               className={({ isActive }) =>
-                isActive ? "sidebar-link active" : "sidebar-link"
+                isActive
+                  ? "sidebar-link active"
+                  : "sidebar-link"
               }
-              onClick={() => setShowSidebar(false)}
             >
               <FaUsers className="icon" /> View Patients
             </NavLink>
           </nav>
-        </div>
+        </aside>
 
         {/* Main content */}
         <div className="main-content">{children}</div>

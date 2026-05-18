@@ -1,23 +1,23 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+import axios from "../config/api";
 import { useNavigate } from "react-router-dom";
 import "./ViewDoctors.css";
-import Admin from "./Admin";
 
 function ViewDoctors() {
   const [doctors, setDoctors] = useState([]);
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!sessionStorage.getItem("userName")) {
+    const userName = sessionStorage.getItem("userName");
+    const userRole = sessionStorage.getItem("userRole");
+    
+    if (!userName) {
       navigate("/");
-    } else if (sessionStorage.getItem("userRole") === "DOCTOR") {
+    } else if (userRole && userRole.includes("ROLE_DOCTOR")) {
       navigate("/doctor");
-    } else if (sessionStorage.getItem("userRole") === "PATIENT") {
+    } else if (userRole && userRole.includes("ROLE_PATIENT")) {
       navigate("/");
-    } else if (sessionStorage.getItem("userRole") === "ADMIN") {
-      navigate("/admin");
-    } else if (sessionStorage.getItem("userRole") === "RECEPTIONIST") {
+    } else if (userRole && userRole.includes("ROLE_RECEPTIONIST")) {
       navigate("/receiptionist");
     }
   }, [navigate]);
@@ -30,7 +30,7 @@ function ViewDoctors() {
             Authorization: `Bearer ${sessionStorage.getItem("jwtToken")}`,
           },
         };
-        const response = await axios.get("http://localhost:8080/admin/getAllDoctors", config);
+        const response = await axios.get("/admin/getAllDoctors", config);
         setDoctors(response.data);
       } catch (error) {
         console.error("Error fetching doctors:", error);
@@ -49,7 +49,7 @@ function ViewDoctors() {
   };
 
   return (
-    <Admin>
+    <>
       <div className="view-doctors-container">
         <h3>View Doctors</h3>
         <div className="table-responsive">
@@ -58,7 +58,6 @@ function ViewDoctors() {
               <tr>
                 <th>Name</th>
                 <th>Email</th>
-                <th>Password</th>
                 <th>Phone</th>
                 <th>Degree</th>
                 <th>Amount</th>
@@ -71,7 +70,6 @@ function ViewDoctors() {
                   <tr key={doctor.email}>
                     <td>{doctor.name}</td>
                     <td>{doctor.email}</td>
-                    <td>{doctor.password}</td>
                     <td>{doctor.phone}</td>
                     <td>{doctor.degree}</td>
                     <td>{doctor.amount}</td>
@@ -80,14 +78,14 @@ function ViewDoctors() {
                 ))
               ) : (
                 <tr>
-                  <td colSpan="7">No doctors available</td>
+                  <td colSpan="6">No doctors available</td>
                 </tr>
               )}
             </tbody>
           </table>
         </div>
       </div>
-    </Admin>
+    </>
   );
 }
 

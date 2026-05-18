@@ -1,12 +1,15 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import CustomerNavbar from "./CustomerNavbar";
 import "./About.css";
 
 function About() {
   const navigate = useNavigate();
 
   return (
-    <div className="about-container">
+    <>
+      <CustomerNavbar />
+      <div className="about-container">
       <div className="about-header">
         <h1>About DocSlot</h1>
         <p>Your trusted digital healthcare companion</p>
@@ -41,7 +44,8 @@ function About() {
           ⬅ Back to Home
         </button>
       </div>
-    </div>
+      </div>
+    </>
   );
 }
 

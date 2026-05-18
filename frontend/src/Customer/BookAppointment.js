@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+import axios from "../config/api";
 import { useNavigate, useLocation } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -68,7 +68,7 @@ function BookAppointment() {
         },
       };
 
-      await axios.post("http://localhost:8080/patient/bookAppointment", appointmentData, config);
+      await axios.post("/patient/bookAppointment", appointmentData, config);
 
       toast.success("Appointment booked successfully!", { autoClose: 2000 });
       setTimeout(() => {

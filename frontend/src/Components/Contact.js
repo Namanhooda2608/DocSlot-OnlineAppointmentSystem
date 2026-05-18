@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import CustomerNavbar from "./CustomerNavbar";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./Contact.css";
@@ -70,8 +71,10 @@ function Contact() {
   };
 
   return (
-    <div className="contact-container">
-      <ToastContainer />
+    <>
+      <CustomerNavbar />
+      <div className="contact-container">
+        <ToastContainer />
 
       <div className="contact-header">
         <h1>Contact Us</h1>
@@ -131,7 +134,8 @@ function Contact() {
           ⬅ Back to Home
         </button>
       </div>
-    </div>
+      </div>
+    </>
   );
 }
 

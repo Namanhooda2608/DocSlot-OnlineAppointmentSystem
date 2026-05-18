@@ -2,15 +2,19 @@
   max-width: 85%;
   margin: 50px auto;
   padding: 20px;
-  background-color: #f4f4f9;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, #f7fbff 0%, #e8f5fd 100%);
+  border-radius: 18px;
+  box-shadow: 0 18px 45px rgba(15, 52, 86, 0.08);
 }
 
 h3 {
   text-align: center;
-  color: #333;
+  background: linear-gradient(135deg, #0a8fdd, #0bb89f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   margin-bottom: 20px;
+  font-weight: 700;
 }
 
 .appointment-table {
@@ -26,8 +30,9 @@ h3 {
 }
 
 .appointment-table th {
-  background-color: #076cea;
+  background: linear-gradient(135deg, #0a8fdd, #0bb89f);
   color: white;
+  font-weight: 600;
 }
 
 .appointment-table tr:nth-child(even) {
@@ -42,27 +47,33 @@ button {
   padding: 8px 12px;
   margin: 5px;
   border: none;
-  border-radius: 4px;
+  border-radius: 999px;
   cursor: pointer;
-  transition: background-color 0.3s ease-in-out;
+  font-weight: 600;
+  transition: all 0.3s ease;
 }
 
 .accept-btn {
-  background-color: #4CAF50;
+  background: linear-gradient(135deg, #0a8fdd, #0bb89f);
   color: white;
+  box-shadow: 0 4px 12px rgba(10, 143, 221, 0.3);
 }
 
 .accept-btn:hover {
-  background-color: #45a049;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(10, 143, 221, 0.4);
 }
 
 .decline-btn {
-  background-color: #f44336;
+  background-color: #ef4444;
   color: white;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
 }
 
 .decline-btn:hover {
-  background-color: #e53935;
+  background-color: #dc2626;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
 }
 
 .text-success {

@@ -10,7 +10,7 @@ import {
   MDBRow,
 } from "mdb-react-ui-kit";
 import { useLocation, useNavigate } from "react-router-dom";
-import axios from "axios"; 
+import axios from "../config/api"; 
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -77,7 +77,7 @@ export default function Payment() {
 
       // 1. Call rentVehicle API
       const rentResponse = await axios.post(
-        `http://localhost:8080/customer/rent`,
+        "/customer/rent",
         null,
         {
           params: {
@@ -99,7 +99,7 @@ export default function Payment() {
 
       // 2. Call processPayment API
       const paymentResponse = await axios.post(
-        `http://localhost:8080/customer/processPayment`,
+        "/customer/processPayment",
         null,
         {
           params: {

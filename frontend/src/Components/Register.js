@@ -1,11 +1,14 @@
 import React, { useState } from "react";
 import { useFormik } from "formik";
-import * as Yup from "yup";
-import axios from "axios";
+import axios from "../config/api";
 import { toast, ToastContainer } from "react-toastify";
 import { useNavigate, Link } from "react-router-dom";
 import "react-toastify/dist/ReactToastify.css";
 import CustomerNavbar from "./CustomerNavbar";
+import FormField from "./FormField";
+import { registerValidationSchema } from "../utils/validationSchemas";
+import { FaUser, FaEnvelope, FaLock, FaPhone } from "react-icons/fa6";
+import "./Register.css";
 
 function Register() {
   const navigate = useNavigate();
@@ -14,6 +17,11 @@ function Register() {
 
   const togglePassword = () => setShowPassword((prev) => !prev);
 
+  const handlePhoneChange = (e) => {
+    const value = e.target.value.replace(/[^0-9]/g, '').slice(0, 10);
+    formik.setFieldValue('phone', value);
+  };
+
   const formik = useFormik({
     initialValues: {
       name: "",
@@ -21,24 +29,30 @@ function Register() {
       gender: "",
       weight: "",
       email: "",
+      phone: "",
       password: "",
+      confirmPassword: "",
     },
-    validationSchema: Yup.object({
-      name: Yup.string().required("Name is required"),
-      age: Yup.number().positive("Must be positive").integer("Must be a number").required("Age is required"),
-      gender: Yup.string().oneOf(["Male", "Female", "Other"]).required("Gender is required"),
-      weight: Yup.number().positive("Must be positive").required("Weight is required"),
-      email: Yup.string().email("Invalid email").required("Email is required"),
-      password: Yup.string().min(6, "Minimum 6 characters").required("Password is required"),
-    }),
+    validationSchema: registerValidationSchema,
+    validateOnBlur: true,
+    validateOnChange: true,
     onSubmit: async (values) => {
       setLoading(true);
       try {
-        const response = await axios.post("http://localhost:8080/patient/registerPatient", values);
+        const payload = {
+          name: values.name,
+          age: values.age,
+          gender: values.gender,
+          weight: values.weight,
+          email: values.email,
+          phone: values.phone,
+          password: values.password,
+        };
+        const response = await axios.post("/patient/registerPatient", payload);
         toast.success("Registration successful!", { position: "top-right", autoClose: 1500 });
         navigate("/login");
       } catch (error) {
-        toast.error("Registration failed. Please try again.", { position: "top-right", autoClose: 1500 });
+        toast.error(error.response?.data?.message || "Registration failed. Please try again.", { position: "top-right", autoClose: 1500 });
       } finally {
         setLoading(false);
       }
@@ -63,39 +77,52 @@ function Register() {
           <h3 className="text-center text-primary fw-bold mb-4">Register</h3>
           <form onSubmit={formik.handleSubmit}>
             {/* Name */}
-            <div className="mb-3">
-              <label className="form-label fw-semibold">Name</label>
-              <input
-                type="text"
-                {...formik.getFieldProps("name")}
-                className={`form-control ${formik.touched.name && formik.errors.name ? "is-invalid" : ""}`}
-                placeholder="Your full name"
-              />
-              {formik.touched.name && formik.errors.name && (
-                <div className="invalid-feedback d-block">{formik.errors.name}</div>
-              )}
-            </div>
+            <FormField
+              label="Full Name"
+              name="name"
+              type="text"
+              placeholder="Enter your full name"
+              value={formik.values.name}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              error={formik.errors.name}
+              touched={formik.touched.name}
+              icon={<FaUser />}
+            />
 
             {/* Age */}
-            <div className="mb-3">
-              <label className="form-label fw-semibold">Age</label>
-              <input
-                type="number"
-                {...formik.getFieldProps("age")}
-                className={`form-control ${formik.touched.age && formik.errors.age ? "is-invalid" : ""}`}
-                placeholder="Your age"
-              />
-              {formik.touched.age && formik.errors.age && (
-                <div className="invalid-feedback d-block">{formik.errors.age}</div>
-              )}
-            </div>
+            <FormField
+              label="Age"
+              name="age"
+              type="number"
+              placeholder="Enter your age"
+              value={formik.values.age}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              error={formik.errors.age}
+              touched={formik.touched.age}
+              icon={<FaUser />}
+            />
 
             {/* Gender */}
             <div className="mb-3">
-              <label className="form-label fw-semibold">Gender</label>
+              <label htmlFor="gender" className="form-label fw-semibold">
+                Gender
+              </label>
               <select
+                id="gender"
                 {...formik.getFieldProps("gender")}
-                className={`form-control ${formik.touched.gender && formik.errors.gender ? "is-invalid" : ""}`}
+                className={`form-control ${
+                  formik.touched.gender && formik.errors.gender
+                    ? "is-invalid border-danger"
+                    : ""
+                }`}
+                style={{
+                  borderColor:
+                    formik.touched.gender && formik.errors.gender
+                      ? "#dc3545"
+                      : undefined,
+                }}
               >
                 <option value="">Select Gender</option>
                 <option value="Male">Male</option>
@@ -103,68 +130,141 @@ function Register() {
                 <option value="Other">Other</option>
               </select>
               {formik.touched.gender && formik.errors.gender && (
-                <div className="invalid-feedback d-block">{formik.errors.gender}</div>
+                <div className="invalid-feedback d-block" style={{ color: "#dc3545" }}>
+                  {formik.errors.gender}
+                </div>
               )}
             </div>
 
             {/* Weight */}
-            <div className="mb-3">
-              <label className="form-label fw-semibold">Weight (kg)</label>
-              <input
-                type="number"
-                {...formik.getFieldProps("weight")}
-                className={`form-control ${formik.touched.weight && formik.errors.weight ? "is-invalid" : ""}`}
-                placeholder="Your weight in kg"
-              />
-              {formik.touched.weight && formik.errors.weight && (
-                <div className="invalid-feedback d-block">{formik.errors.weight}</div>
-              )}
-            </div>
+            <FormField
+              label="Weight (kg)"
+              name="weight"
+              type="number"
+              placeholder="Enter your weight"
+              value={formik.values.weight}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              error={formik.errors.weight}
+              touched={formik.touched.weight}
+              icon={<FaUser />}
+            />
 
-            {/* Email with icon */}
+            {/* Email */}
+            <FormField
+              label="Email"
+              name="email"
+              type="email"
+              placeholder="Enter your email"
+              value={formik.values.email}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              error={formik.errors.email}
+              touched={formik.touched.email}
+              icon={<FaEnvelope />}
+            />
+
+            {/* Phone */}
             <div className="mb-3">
-              <label className="form-label fw-semibold">Email</label>
+              <label htmlFor="phone" className="form-label fw-semibold">
+                Phone Number
+              </label>
               <div className="input-group">
                 <span className="input-group-text bg-light">
-                  <i className="fas fa-envelope"></i>
+                  <FaPhone />
                 </span>
                 <input
-                  type="email"
-                  {...formik.getFieldProps("email")}
-                  className={`form-control ${formik.touched.email && formik.errors.email ? "is-invalid" : ""}`}
-                  placeholder="Enter your email"
+                  id="phone"
+                  type="text"
+                  name="phone"
+                  value={formik.values.phone}
+                  onChange={handlePhoneChange}
+                  onBlur={formik.handleBlur}
+                  maxLength="10"
+                  inputMode="numeric"
+                  className={`form-control ${
+                    formik.touched.phone && formik.errors.phone
+                      ? "is-invalid border-danger"
+                      : ""
+                  }`}
+                  placeholder="10-digit phone number"
+                  style={{
+                    borderColor:
+                      formik.touched.phone && formik.errors.phone
+                        ? "#dc3545"
+                        : undefined,
+                  }}
                 />
               </div>
-              {formik.touched.email && formik.errors.email && (
-                <div className="invalid-feedback d-block">{formik.errors.email}</div>
+              {formik.touched.phone && formik.errors.phone && (
+                <div className="invalid-feedback d-block" style={{ color: "#dc3545" }}>
+                  {formik.errors.phone}
+                </div>
               )}
             </div>
 
-            {/* Password with eye icon */}
+            {/* Password */}
             <div className="mb-3">
-              <label className="form-label fw-semibold">Password</label>
+              <label htmlFor="password" className="form-label fw-semibold">
+                Password
+              </label>
               <div className="input-group">
                 <span className="input-group-text bg-light">
-                  <i className="fas fa-lock"></i>
+                  <FaLock />
                 </span>
                 <input
+                  id="password"
                   type={showPassword ? "text" : "password"}
                   {...formik.getFieldProps("password")}
-                  className={`form-control ${formik.touched.password && formik.errors.password ? "is-invalid" : ""}`}
-                  placeholder="Create a password"
+                  className={`form-control ${
+                    formik.touched.password && formik.errors.password
+                      ? "is-invalid border-danger"
+                      : ""
+                  }`}
+                  placeholder="Min 8 chars, uppercase, lowercase, number, special char"
+                  style={{
+                    borderColor:
+                      formik.touched.password && formik.errors.password
+                        ? "#dc3545"
+                        : undefined,
+                  }}
                 />
-                <span className="input-group-text bg-light" onClick={togglePassword} style={{ cursor: "pointer" }}>
+                <span
+                  className="input-group-text bg-light"
+                  onClick={togglePassword}
+                  style={{ cursor: "pointer" }}
+                >
                   <i className={`fas ${showPassword ? "fa-eye-slash" : "fa-eye"}`}></i>
                 </span>
               </div>
               {formik.touched.password && formik.errors.password && (
-                <div className="invalid-feedback d-block">{formik.errors.password}</div>
+                <div className="invalid-feedback d-block" style={{ color: "#dc3545" }}>
+                  {formik.errors.password}
+                </div>
               )}
             </div>
 
-            {/* Submit */}
+            {/* Confirm Password */}
+            <FormField
+              label="Confirm Password"
+              name="confirmPassword"
+              type="password"
+              placeholder="Re-enter your password"
+              value={formik.values.confirmPassword}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+              error={formik.errors.confirmPassword}
+              touched={formik.touched.confirmPassword}
+              icon={<FaLock />}
+            />
+
+            {/* Submit Button */}
             <div className="d-grid mt-4">
-              <button type="submit" className="btn btn-primary btn-lg" disabled={loading}>
+              <button 
+                type="submit" 
+                className="btn btn-primary btn-lg" 
+                disabled={loading || !formik.isValid || !formik.dirty}
+              >
                 {loading ? (
                   <>
                     <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>

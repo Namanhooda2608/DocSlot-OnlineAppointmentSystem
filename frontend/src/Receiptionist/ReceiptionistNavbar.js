@@ -8,30 +8,34 @@ import "./Styles.css";
 
 function ReceiptionistNavbar() {
   const navigate = useNavigate();
+  const receptionistName = sessionStorage.getItem("userName");
+
   const handleLogout = () => {
     sessionStorage.clear();
     toast.success("Logged out successfully");
     navigate("/");
   };
 
+  const handleGoHome = () => {
+    navigate("/");
+  };
+
   return (
     <>
-      <Navbar variant="dark" expand="lg" className="custom-navbar px-4">
+      <Navbar expand="lg" className="custom-navbar px-4">
         <Container fluid>
-          <Navbar.Brand
-            as={NavLink}
-            to="/receiptionist"
-            className="d-flex align-items-center text-white"
-          >
-            <span className="logo-style" style={{ color: "white" }}>DOCSLOT</span>
+          <Navbar.Brand className="docslot-brand-admin" onClick={handleGoHome} style={{ cursor: 'pointer' }}>
+            <span className="brand-mark-admin">D</span>
+            <span className="logo-style-admin">DocSlot</span>
+            <span className="receptionist-label">(Receptionist)</span>
           </Navbar.Brand>
           <Navbar.Toggle aria-controls="recep-nav" />
           <Navbar.Collapse id="recep-nav">
             <Nav className="ms-auto align-items-center gap-3">
-              <Badge bg="light" className="admin-badge">
+              <span className="admin-badge">
                 <FaUserCircle />
-                {sessionStorage.getItem("userName")}
-              </Badge>
+                RECEPTIONIST
+              </span>
               <Button variant="danger" className="logout-btn" onClick={handleLogout}>
                 <FaSignOutAlt /> Logout
               </Button>

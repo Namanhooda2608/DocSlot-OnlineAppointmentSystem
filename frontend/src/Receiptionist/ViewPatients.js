@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+import axios from "../config/api";
 import "./ViewPatients.css"; // Ensure this file exists
 import { useNavigate } from "react-router-dom";
 import Receiptionist from "./Receiptionist"; // Assuming this is your layout component
@@ -34,7 +34,7 @@ function ViewPatients() {
         };
 
         const response = await axios.get(
-          "http://localhost:8080/receptionist/getAllPatients",
+          "/receptionist/getAllPatients",
           config
         );
         setPatients(response.data);

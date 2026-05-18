@@ -10,7 +10,7 @@ import {
   MDBRow,
 } from "mdb-react-ui-kit";
 import { useNavigate, useParams } from "react-router-dom";
-import axios from "axios";
+import axios from "../config/api";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -83,7 +83,7 @@ export default function Payment() {
   
       // Call processPayment API
       const paymentResponse = await axios.post(
-        "http://localhost:8080/patient/makePayment",
+        "/patient/makePayment",
         paymentData, // Send JSON payload here
         config
       );

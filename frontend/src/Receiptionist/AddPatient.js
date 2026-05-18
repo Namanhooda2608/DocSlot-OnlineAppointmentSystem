@@ -2,9 +2,10 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from 'react-router-dom';
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import axios from "axios";
+import axios from "../config/api";
 import { toast, ToastContainer } from "react-toastify"; 
 import "react-toastify/dist/ReactToastify.css";
+import "./AddPatient.css";
 import Receiptionist from "./Receiptionist";
 
 function AddPatient() {
@@ -65,7 +66,7 @@ function AddPatient() {
       };
       
       axios
-        .post("http://localhost:8080/receptionist/registerPatient", userData, config) // Passing config
+        .post("/receptionist/registerPatient", userData, config) // Passing config
         .then(() => {
           toast.success("Patient added successfully!");
           resetForm();
@@ -78,136 +79,131 @@ function AddPatient() {
     },
   });
 
+  // Handle phone input - only allow numbers
+  const handlePhoneChange = (e) => {
+    const value = e.target.value.replace(/[^0-9]/g, '').slice(0, 10);
+    formik.setFieldValue('phone', value);
+  };
+
   return (
     <Receiptionist>
       <ToastContainer />
-      <div className="d-flex justify-content-center align-items-center vh-40 mt-5">
-        <div
-          className="shadow-lg p-4"
-          style={{
-            width: "35rem",
-            backgroundColor: "white",
-            color: "black",
-            display: "flex",
-            flexDirection: "column",
-            border: "3px solid #076cea",
-          }}
-        >
-          <h3 className="text-center mb-2">Add Patient</h3>
-          <form onSubmit={formik.handleSubmit}>
-            {/* Name Input */}
-            <div className="mb-3">
-              <label>Name:</label>
-              <input
-                type="text"
-                {...formik.getFieldProps("name")}
-                className="form-control"
-                style={{ height: "4vh" }}
-              />
-              {formik.touched.name && formik.errors.name && (
-                <div className="text-danger">{formik.errors.name}</div>
-              )}
-            </div>
+      <div className="add-patient-container">
+        <h2>Add Patient</h2>
+        <form onSubmit={formik.handleSubmit} className="patient-form">
+          {/* Name Input */}
+          <div className="form-group">
+            <label>Name</label>
+            <input
+              type="text"
+              {...formik.getFieldProps("name")}
+              placeholder="Enter full name"
+              className={formik.touched.name && formik.errors.name ? "error" : ""}
+            />
+            {formik.touched.name && formik.errors.name && (
+              <div className="error-message">{formik.errors.name}</div>
+            )}
+          </div>
 
-            {/* Age Input */}
-            <div className="mb-3">
-              <label>Age:</label>
-              <input
-                type="number"
-                {...formik.getFieldProps("age")}
-                className="form-control"
-                style={{ height: "4vh" }}
-              />
-              {formik.touched.age && formik.errors.age && (
-                <div className="text-danger">{formik.errors.age}</div>
-              )}
-            </div>
+          {/* Age Input */}
+          <div className="form-group">
+            <label>Age</label>
+            <input
+              type="number"
+              {...formik.getFieldProps("age")}
+              placeholder="Enter age"
+              className={formik.touched.age && formik.errors.age ? "error" : ""}
+            />
+            {formik.touched.age && formik.errors.age && (
+              <div className="error-message">{formik.errors.age}</div>
+            )}
+          </div>
 
-            {/* Gender Input */}
-            <div className="mb-3">
-              <label>Gender:</label>
-              <select
-                {...formik.getFieldProps("gender")}
-                className="form-control"
-                style={{ height: "4vh" }}
-              >
-                <option value="">Select Gender</option>
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-                <option value="Other">Other</option>
-              </select>
-              {formik.touched.gender && formik.errors.gender && (
-                <div className="text-danger">{formik.errors.gender}</div>
-              )}
-            </div>
+          {/* Gender Input */}
+          <div className="form-group">
+            <label>Gender</label>
+            <select
+              {...formik.getFieldProps("gender")}
+              className={formik.touched.gender && formik.errors.gender ? "error" : ""}
+            >
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+            {formik.touched.gender && formik.errors.gender && (
+              <div className="error-message">{formik.errors.gender}</div>
+            )}
+          </div>
 
-            {/* Weight Input */}
-            <div className="mb-3">
-              <label>Weight:</label>
-              <input
-                type="number"
-                {...formik.getFieldProps("weight")}
-                className="form-control"
-                style={{ height: "4vh" }}
-              />
-              {formik.touched.weight && formik.errors.weight && (
-                <div className="text-danger">{formik.errors.weight}</div>
-              )}
-            </div>
+          {/* Weight Input */}
+          <div className="form-group">
+            <label>Weight (kg)</label>
+            <input
+              type="number"
+              {...formik.getFieldProps("weight")}
+              placeholder="Enter weight"
+              className={formik.touched.weight && formik.errors.weight ? "error" : ""}
+            />
+            {formik.touched.weight && formik.errors.weight && (
+              <div className="error-message">{formik.errors.weight}</div>
+            )}
+          </div>
 
-            {/* Email Input */}
-            <div className="mb-3">
-              <label>Email:</label>
-              <input
-                type="email"
-                {...formik.getFieldProps("email")}
-                className="form-control"
-                style={{ height: "4vh" }}
-              />
-              {formik.touched.email && formik.errors.email && (
-                <div className="text-danger">{formik.errors.email}</div>
-              )}
-            </div>
+          {/* Email Input */}
+          <div className="form-group">
+            <label>Email</label>
+            <input
+              type="email"
+              {...formik.getFieldProps("email")}
+              placeholder="Enter email"
+              className={formik.touched.email && formik.errors.email ? "error" : ""}
+            />
+            {formik.touched.email && formik.errors.email && (
+              <div className="error-message">{formik.errors.email}</div>
+            )}
+          </div>
 
-            {/* Phone Input */}
-            <div className="mb-3">
-              <label>Phone:</label>
-              <input
-                type="text"
-                {...formik.getFieldProps("phone")}
-                className="form-control"
-                style={{ height: "4vh" }}
-              />
-              {formik.touched.phone && formik.errors.phone && (
-                <div className="text-danger">{formik.errors.phone}</div>
-              )}
-            </div>
+          {/* Phone Input */}
+          <div className="form-group">
+            <label>Phone</label>
+            <input
+              type="text"
+              name="phone"
+              value={formik.values.phone}
+              onChange={handlePhoneChange}
+              onBlur={formik.handleBlur}
+              placeholder="Enter 10-digit phone number"
+              maxLength="10"
+              className={formik.touched.phone && formik.errors.phone ? "error" : ""}
+            />
+            {formik.touched.phone && formik.errors.phone && (
+              <div className="error-message">{formik.errors.phone}</div>
+            )}
+          </div>
 
-            {/* Password Input */}
-            <div className="mb-3">
-              <label>Password:</label>
-              <input
-                type="password"
-                {...formik.getFieldProps("password")}
-                className="form-control"
-                style={{ height: "4vh" }}
-              />
-              {formik.touched.password && formik.errors.password && (
-                <div className="text-danger">{formik.errors.password}</div>
-              )}
-            </div>
+          {/* Password Input */}
+          <div className="form-group">
+            <label>Password</label>
+            <input
+              type="password"
+              {...formik.getFieldProps("password")}
+              placeholder="Enter password"
+              className={formik.touched.password && formik.errors.password ? "error" : ""}
+            />
+            {formik.touched.password && formik.errors.password && (
+              <div className="error-message">{formik.errors.password}</div>
+            )}
+          </div>
 
-            <div className="mb-2 w-100">
-              <button
-                type="submit"
-                className="btn btn-light w-100"
-                style={{ backgroundColor: "#076cea" }}
-              >
-                Add Patient
-              </button>
-            </div>
-          </form>
-        </div>
+          <button
+            type="submit"
+            className="submit-btn"
+            disabled={!formik.isValid || !formik.dirty}
+          >
+            Add Patient
+          </button>
+        </form>
       </div>
     </Receiptionist>
   );

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import axios from "../config/api";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useNavigate } from "react-router-dom";
@@ -28,7 +28,7 @@ function ViewAppointmentsD() {
     async function fetchAppointments() {
       try {
         const response = await axios.get(
-          `http://localhost:8080/doctor/getDoctorAppointments/${userId}`,
+          `/doctor/getDoctorAppointments/${userId}`,
           {
             headers: { Authorization: `Bearer ${sessionStorage.getItem("jwtToken")}` },
           }
@@ -45,7 +45,7 @@ function ViewAppointmentsD() {
   const updateStatus = async (appointmentId, newStatus) => {
     try {
       await axios.put(
-        `http://localhost:8080/doctor/updateStatus`,
+        "/doctor/updateStatus",
         { appointmentId, status: newStatus },
         {
           headers: {
@@ -94,7 +94,7 @@ function ViewAppointmentsD() {
       };
 
       const response = await axios.post(
-        `http://localhost:8080/doctor/uploadPrescription/${appointmentId}`,
+        `/doctor/uploadPrescription/${appointmentId}`,
         formData,
         config
       );

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { BrowserRouter as Router, Route, Routes, useLocation } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -18,6 +18,7 @@ import AddReceptionist from "./Admin/AddReceptionist";
 import ViewDoctors from "./Admin/ViewDoctors";
 import EditDoctor from "./Admin/EditDoctor";
 import EditReceptionist from "./Admin/EditReceptionist";
+import Admin from "./Admin/Admin";
 
 // Customer Components
 import EditProfile from "./Customer/EditProfile";
@@ -35,10 +36,33 @@ import Payment from "./Customer/Payment";
 import Doctor from "./Doctor/Doctor";
 import ViewAppointmentsD from "./Doctor/ViewAppointmentsD";
 
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+  }, []);
+
+  useEffect(() => {
+    if (hash) return;
+
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
+  }, [pathname, hash]);
+
+  return null;
+}
+
 function App() {
   return (
     <div className="App">
       <Router>
+        <ScrollToTop />
         <ToastContainer position="top-right" autoClose={3000} hideProgressBar={false} />
         <Routes>
           {/* Public Routes */}
@@ -50,14 +74,16 @@ function App() {
           <Route path="/contact" element={<Contact />} />
 
           {/* Admin Routes */}
-          <Route path="/admin" element={<AddSpeciality />} />
-          <Route path="/admin/addSpeciality" element={<AddSpeciality />} />
-          <Route path="/admin/addDoctor" element={<AddDoctor />} />
-          <Route path="/admin/addReceptionist" element={<AddReceptionist />} />
-          <Route path="/admin/viewDoctors" element={<ViewDoctors />} />
-          <Route path="/admin/viewReceptionist" element={<ViewReceiptionist />} />
-          <Route path="/admin/editDoctor/:id" element={<EditDoctor />} />
-          <Route path="/admin/editreceptionist/:id" element={<EditReceptionist />} />
+          <Route path="/admin" element={<Admin />}>
+            <Route index element={<AddSpeciality />} />
+            <Route path="addSpeciality" element={<AddSpeciality />} />
+            <Route path="addDoctor" element={<AddDoctor />} />
+            <Route path="addReceptionist" element={<AddReceptionist />} />
+            <Route path="viewDoctors" element={<ViewDoctors />} />
+            <Route path="viewReceptionist" element={<ViewReceiptionist />} />
+            <Route path="editDoctor/:id" element={<EditDoctor />} />
+            <Route path="editreceptionist/:id" element={<EditReceptionist />} />
+          </Route>
 
           {/* Receiptionist Routes */}
           <Route path="/receiptionist" element={<AddPatient />} />
@@ -65,6 +91,7 @@ function App() {
           <Route path="/receiptionist/viewPatients" element={<ViewPatients />} />
 
           {/* Customer Routes */}
+          <Route path="/doctors" element={<ShowDoctor />} />
           <Route path="/doctors/:id" element={<ShowDoctor />} />
           <Route path="/bookappointment" element={<BookAppointment />} />
           <Route path="/viewappointments" element={<ViewAppointments />} />

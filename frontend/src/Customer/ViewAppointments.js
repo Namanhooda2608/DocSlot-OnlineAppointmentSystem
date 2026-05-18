@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import axios from "../config/api";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import CustomerNavbar from "../Components/CustomerNavbar";
@@ -16,7 +16,7 @@ function ViewAppointments() {
     async function fetchAppointments() {
       try {
         const response = await axios.get(
-          `http://localhost:8080/patient/getAppointmentsByPatientId/${userId}`,
+          `/patient/getAppointmentsByPatientId/${userId}`,
           {
             headers: {
               Authorization: `Bearer ${sessionStorage.getItem("jwtToken")}`,
@@ -36,7 +36,7 @@ function ViewAppointments() {
   const handleDownload = async (appointmentId) => {
     try {
       const response = await axios.get(
-        `http://localhost:8080/patient/download/${appointmentId}`,
+        `/patient/download/${appointmentId}`,
         {
           headers: {
             Authorization: `Bearer ${sessionStorage.getItem("jwtToken")}`,

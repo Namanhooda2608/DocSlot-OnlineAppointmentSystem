@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import axios from "axios";
+import axios from "../config/api";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import Admin from "./Admin";
 
 function EditReceptionist() {
   const navigate = useNavigate();
@@ -14,10 +13,7 @@ function EditReceptionist() {
           navigate("/doctor");
         } else if (sessionStorage.getItem("userRole") === "PATIENT") {
           navigate("/");
-        } else if (sessionStorage.getItem("userRole") === "ADMIN") {
-          navigate("/admin");
-        }
-        else if (sessionStorage.getItem("userRole") === "RECEPTIONIST") {
+        } else if (sessionStorage.getItem("userRole") === "RECEPTIONIST") {
           navigate("/receiptionist");
         }
       }, [navigate]);
@@ -27,8 +23,8 @@ function EditReceptionist() {
   const [password, setPassword] = useState("");
   const [phone,setPhone] = useState("");
 
-  const editUrl = `http://localhost:8080/admin/getReceptionistById/${id}`;
-  const updateUrl = `http://localhost:8080/admin/updateReceptionist/${id}`;
+  const editUrl = `/admin/getReceptionistById/${id}`;
+  const updateUrl = `/admin/updateReceptionist/${id}`;
 
   // Configuration for headers with JWT token
   const config = {
@@ -79,7 +75,7 @@ function EditReceptionist() {
   };
 
   return (
-    <Admin>
+    <>
       <ToastContainer />
       <div className="d-flex justify-content-center align-items-center">
         <div
@@ -161,7 +157,7 @@ function EditReceptionist() {
           </form>
         </div>
       </div>
-    </Admin>
+    </>
   );
 }
 

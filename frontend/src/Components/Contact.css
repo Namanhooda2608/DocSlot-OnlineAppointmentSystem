@@ -2,10 +2,10 @@
   max-width: 1100px;
   margin: 5% auto;
   padding: 3rem;
-  background-color: #f4f9ff;
-  border-radius: 10px;
+  background: linear-gradient(135deg, #f7fbff 0%, #e8f5fd 100%);
+  border-radius: 18px;
   font-family: "Segoe UI", sans-serif;
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 18px 45px rgba(15, 52, 86, 0.08);
 }
 
 .contact-header {
@@ -15,7 +15,10 @@
 
 .contact-header h1 {
   font-size: 2.8rem;
-  color: #076cea;
+  background: linear-gradient(135deg, #0a8fdd, #0bb89f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   font-weight: 700;
 }
 
@@ -40,8 +43,12 @@
 
 .contact-left h3,
 .contact-right h3 {
-  color: #076cea;
+  background: linear-gradient(135deg, #0a8fdd, #0bb89f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   margin-bottom: 1rem;
+  font-weight: 700;
 }
 
 .contact-left p {
@@ -59,24 +66,36 @@
 .contact-right textarea {
   padding: 0.8rem 1rem;
   margin-bottom: 1rem;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  border: 2px solid #e0e7ff;
+  border-radius: 10px;
   font-size: 1rem;
+  transition: all 0.3s ease;
+  background-color: #ffffff;
+}
+
+.contact-right input:focus,
+.contact-right textarea:focus {
+  outline: none;
+  border-color: #0a8fdd;
+  box-shadow: 0 0 0 3px rgba(10, 143, 221, 0.1);
 }
 
 .contact-right button {
-  padding: 0.6rem 1.5rem;
-  background-color: #076cea;
+  padding: 0.8rem 1.5rem;
+  background: linear-gradient(135deg, #0a8fdd, #0bb89f);
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: 999px;
   font-size: 1rem;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(10, 143, 221, 0.3);
 }
 
 .contact-right button:hover {
-  background-color: #054fa4;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(10, 143, 221, 0.4);
 }
 
 /* Reuse button styling */
@@ -86,18 +105,21 @@
 }
 
 .back-home-btn {
-  background-color: #076cea;
+  background: linear-gradient(135deg, #0a8fdd, #0bb89f);
   color: white;
   font-size: 1rem;
-  padding: 0.6rem 1.5rem;
+  padding: 0.8rem 2rem;
   border: none;
-  border-radius: 6px;
+  border-radius: 999px;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(10, 143, 221, 0.3);
 }
 
 .back-home-btn:hover {
-  background-color: #054fa4;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(10, 143, 221, 0.4);
 }
 
 /* Responsive */

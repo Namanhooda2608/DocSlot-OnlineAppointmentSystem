@@ -8,6 +8,7 @@ import "./Styles.css";
 
 function AdminNavbar() {
   const navigate = useNavigate();
+  const isAdmin = sessionStorage.getItem("userRole")?.includes("ROLE_ADMIN");
 
   const handleLogout = () => {
     sessionStorage.clear();
@@ -15,12 +16,18 @@ function AdminNavbar() {
     navigate('/');
   };
 
+  const handleGoHome = () => {
+    navigate('/');
+  };
+
   return (
     <>
-      <Navbar variant="dark" expand="lg" className="px-4 custom-navbar">
+      <Navbar variant="light" expand="lg" className="px-4 custom-navbar">
         <Container fluid>
-          <Navbar.Brand as={NavLink} to="/admin" className="text-white fw-bold">
-            DocSlot
+          <Navbar.Brand className="docslot-brand-admin" onClick={handleGoHome} style={{ cursor: 'pointer' }}>
+            <span className="brand-mark-admin">D</span>
+            <span className="logo-style-admin">DocSlot</span>
+            {isAdmin && <span className="admin-label">(Admin)</span>}
           </Navbar.Brand>
 
           <Navbar.Toggle aria-controls="navbar-nav" />
@@ -28,7 +35,7 @@ function AdminNavbar() {
             <Nav className="ms-auto align-items-center gap-3">
               <span className="admin-badge">
                 <FaUserCircle />
-                {sessionStorage.getItem("userName")}
+                ADMIN
               </span>
               <Button
                 variant="danger"

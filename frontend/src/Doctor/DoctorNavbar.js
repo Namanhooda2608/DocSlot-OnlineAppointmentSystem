@@ -8,22 +8,25 @@ import "./Styles.css";
 
 function DoctorNavbar() {
   const navigate = useNavigate();
+  const doctorName = sessionStorage.getItem("userName");
 
   const handleLogout = () => {
     sessionStorage.clear();
     navigate("/");
   };
 
+  const handleGoHome = () => {
+    navigate("/");
+  };
+
   return (
     <div>
-      <Navbar expand="lg" className="px-5 custom-navbar">
+      <Navbar expand="lg" className="px-4 custom-navbar">
         <Container fluid>
-          <Navbar.Brand
-            as={NavLink}
-            to="/doctor/viewAppointments"
-            className="d-flex align-items-center text-decoration-none"
-          >
-            <span className="logo-style white-logo">DocSlot</span>
+          <Navbar.Brand className="docslot-brand-admin" onClick={handleGoHome} style={{ cursor: 'pointer' }}>
+            <span className="brand-mark-admin">D</span>
+            <span className="logo-style-admin">DocSlot</span>
+            <span className="doctor-label">(Doctor)</span>
           </Navbar.Brand>
 
           <Navbar.Toggle aria-controls="navbar-nav" />
@@ -31,7 +34,7 @@ function DoctorNavbar() {
             <Nav className="ms-auto d-flex align-items-center gap-3">
               <span className="admin-badge">
                 <FaUserCircle />
-                {sessionStorage.getItem("userName")}
+                {doctorName || "Doctor"}
               </span>
               <Button variant="danger" className="logout-btn" onClick={handleLogout}>
                 <FaSignOutAlt /> Logout

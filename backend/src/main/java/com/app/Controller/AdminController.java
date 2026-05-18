@@ -15,9 +15,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.multipart.MultipartFile;
 
 import com.app.DTO.DoctorDTO;
 import com.app.DTO.DoctorDTOResponse;
@@ -31,7 +29,6 @@ import com.app.Service.UserService;
 
 @RestController
 @RequestMapping("/admin")
-@CrossOrigin("http://localhost:3000")
 public class AdminController {
 
 	@Autowired
@@ -44,14 +41,37 @@ public class AdminController {
 	private PasswordEncoder passwordEncoder;
 
 	@PostMapping("/addDoctor")
-	public ResponseEntity<String> addDoctor(@ModelAttribute DoctorDTO doctorDTO) {
-		doctorDTO.setPassword(passwordEncoder.encode(doctorDTO.getPassword()));
-		String response = doctorService.addDoctor(doctorDTO);
-		if (response.equals("Doctor and User added successfully!")) {
-			return ResponseEntity.status(HttpStatus.CREATED).body(response);
-		} else {
-			return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
-		}
+	public ResponseEntity<String> addDoctor(@RequestBody DoctorDTO doctorDTO) {
+
+	    try {
+
+	        doctorDTO.setPassword(
+	                passwordEncoder.encode(doctorDTO.getPassword())
+	        );
+
+	        String response = doctorService.addDoctor(doctorDTO);
+
+	        if (response.equals("Doctor and User added successfully!")) {
+
+	            return ResponseEntity
+	                    .status(HttpStatus.CREATED)
+	                    .body(response);
+
+	        } else {
+
+	            return ResponseEntity
+	                    .status(HttpStatus.BAD_REQUEST)
+	                    .body(response);
+	        }
+
+	    } catch (Exception e) {
+
+	        e.printStackTrace();
+
+	        return ResponseEntity
+	                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+	                .body(e.getMessage());
+	    }
 	}
 
 	// Get all doctors
@@ -68,15 +88,18 @@ public class AdminController {
 	}
 
 	@PostMapping("/addSpecialization")
-	public ResponseEntity<Specialization> addSpecialization(@RequestParam("name") String name,
-			@RequestParam("specializationImage") MultipartFile file) {
+	public ResponseEntity<SpecializationDTO> addSpecialization(@RequestBody SpecializationDTO dto) {
 		try {
-			SpecializationDTO dto = new SpecializationDTO();
-			dto.setName(name);
-			dto.setSpecializationImage(file.getBytes()); // Convert file to byte array
+			if (dto == null || dto.getName() == null || dto.getName().trim().isEmpty()) {
+				return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+			}
 
 			Specialization savedSpecialization = specializationService.addSpecialization(dto);
-			return new ResponseEntity<>(savedSpecialization, HttpStatus.CREATED);
+			SpecializationDTO response = new SpecializationDTO();
+			response.setId(savedSpecialization.getId());
+			response.setName(savedSpecialization.getName());
+			response.setSpecializationImage(savedSpecialization.getSpecializationimage());
+			return new ResponseEntity<>(response, HttpStatus.CREATED);
 		} catch (Exception e) {
 			return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
 		}

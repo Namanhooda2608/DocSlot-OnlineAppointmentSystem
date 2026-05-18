@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import axios from "axios";
+import axios from "../config/api";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -32,8 +32,8 @@ function EditProfile() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const editUrl = `http://localhost:8080/customer/getUserById/${id}`;
-  const updateUrl = `http://localhost:8080/customer/updateUser/${id}`;
+  const editUrl = `/customer/getUserById/${id}`;
+  const updateUrl = `/customer/updateUser/${id}`;
 
   // Fetch user details when the component mounts
   useEffect(() => {
